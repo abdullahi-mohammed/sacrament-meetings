@@ -1,9 +1,16 @@
 import { Suspense } from 'react';
+import type { Metadata } from 'next';
 import MeetingCard from '@/components/MeetingCard';
 import { getMeetings, getMeetingsTotalPages } from '@/lib/meetings-db';
 import Link from 'next/link';
 import { MeetingSearch } from '@/components/MeetingSearch';
 import { Pagination } from '@/components/Pagination';
+
+export const metadata: Metadata = {
+  title: 'All Meetings',
+  description:
+    'Browse sacrament meeting bulletins for the Oak Hills 2nd Ward, including hymns, speakers, and weekly announcements.',
+};
 
 async function MeetingsList({
   query,

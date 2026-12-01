@@ -15,8 +15,22 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Sacrament Meeting Planner | Oak Hills 2nd Ward',
-  description: 'Digital agenda and meeting bulletins for the Oak Hills 2nd Ward of The Church of Jesus Christ of Latter-day Saints.',
+  metadataBase: new URL(
+    process.env.AUTH_URL ?? 'http://localhost:3000'
+  ),
+  title: {
+    template: '%s | Oak Hills 2nd Ward',
+    default: 'Sacrament Meeting Planner',
+  },
+  description:
+    'Digital agenda and meeting bulletins for the Oak Hills 2nd Ward of The Church of Jesus Christ of Latter-day Saints.',
+  openGraph: {
+    title: 'Sacrament Meeting Planner | Oak Hills 2nd Ward',
+    description:
+      'View weekly sacrament meeting programs, hymns, speakers, and announcements for the Oak Hills 2nd Ward.',
+    siteName: 'Oak Hills 2nd Ward Sacrament Meeting Planner',
+    type: 'website',
+  },
 };
 
 export default function RootLayout({
