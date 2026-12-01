@@ -1,7 +1,14 @@
 import { Suspense } from 'react';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import MeetingForm from '@/components/MeetingForm';
 import { getMeetingById } from '@/lib/meetings-db';
+
+export const metadata: Metadata = {
+  title: 'Edit Meeting',
+  description:
+    'Edit an existing sacrament meeting agenda for the Oak Hills 2nd Ward.',
+};
 
 interface EditMeetingPageProps {
   params: Promise<{ id: string }>;
